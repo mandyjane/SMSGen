@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BMTMC Escalation Draft Generator</title>
+<title>Escalation Draft Generator</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f3a36%22%2F%3E%3Cg%20transform%3D%22translate(4%204)%22%3E%3Cpath%20d%3D%22M4%2011a8%208%200%200116%200M7%2011a5%205%200%200110%200M12%2011v9M9%2020h6%22%20stroke%3D%22%239fe1cb%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2081,7 +2081,7 @@
 <div id="authGate" style="display:none; position:fixed; inset:0; z-index:99999; background:var(--paper); display:flex; align-items:center; justify-content:center;">
   <div style="text-align:center; max-width:320px; padding:24px;">
     <div style="font-family:var(--display); font-size:20px; font-weight:700; color:var(--teal-header); margin-bottom:6px;">Escalation Draft Generator</div>
-    <div style="font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:24px;">BMTMC · Traffic Operations</div>
+    <div style="font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:24px;">Traffic Operations</div>
     <input type="password" id="authInput" placeholder="Enter password" autocomplete="off"
       style="width:100%; padding:11px 14px; border:1.5px solid var(--line-strong); border-radius:var(--radius-sm); font:inherit; font-size:14px; text-align:center; background:var(--card); color:var(--ink);"
       onkeydown="if(event.key==='Enter')authCheck()">
@@ -13562,7 +13562,7 @@ function setDraftsIoNote(msg, warn){
 /* Export all saved drafts to a downloadable JSON file */
 function exportDrafts(){
   if (!drafts.length){ setDraftsIoNote('No drafts to export.', true); return; }
-  const payload = { app: 'BMTMC SMS Generator', kind: 'drafts-export', version: 1,
+  const payload = { app: 'Escalation Draft Generator', kind: 'drafts-export', version: 1,
                     exportedAt: new Date().toISOString(), seq: draftSeq, drafts };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -14185,7 +14185,7 @@ function renderDraftsList(){
     { fam: 'generic', label: 'Generic Disruption' },
     { fam: 'av',      label: 'Abandoned Vehicles' },
     { fam: 'tts',     label: 'Tow to Safety' },
-    { fam: 'bcc',     label: 'BCC · SLAM Escalation Email' }
+    { fam: 'bcc',     label: 'Escalation Email' }
   ];
   let html = '', archivedHtml = '', archivedCount = 0;
   groups.forEach(g => {
